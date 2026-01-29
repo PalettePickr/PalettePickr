@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PalettePickr</title>
+
+  <!-- CSS styling -->
+  <style>
+    body {
+      font-family: Cooper, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #555;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    section {
+      padding: 20px;
+      background: white;
+      margin: 20px;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      color: black;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #333;
+      color: white;
+    }
+
+    /* ===== Palette styles ===== */
+    .palette-area {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+#paletteColumn {
+  display: grid;
+  grid-template-columns: repeat(6, 60px); /* 6 colors per row */
+  gap: 12px;
+}
+
+    .color-wrapper {
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+
+    .color-item {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: 1px solid #00000030;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: #ff4d4d;
+      color: white;
+      font-size: 12px;
+      cursor: pointer;
+      line-height: 18px;
+      padding: 0;
+    }
+
+    .delete-btn:hover {
+      background: #e60000;
+    }
+
+    #previewBox {
+      height: 100px;
+      border-radius: 6px;
+      border: 1px solid #00000030;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>PalettePickr</h1>
+  <p>Mix and match your colors like a pro</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About PalettePickr</a>
+  <a href="#">Contact Us</a>
+</nav>
+
+<section>
+  <h2>Welcome!</h2>
+  <p>Press the small rectangle button to start your own colorful journey</p>
+</section>
+
+<section>
+  <h2>Pick & Save Your Colors</h2>
+
+  <div class="palette-area">
+    <div>
+      <input type="color" id="colorPicker">
+      <br><br>
+      <button id="addColor">Add to Palette</button>
+
+      <div id="previewBox"></div>
+    </div>
+
+    <div id="paletteColumn"></div>
+  </div>
+</section>
+
+<section>
+  <h3>About PalettePickr</h3>
+
+  <img src="Linear_RGB_color_wheel.png" style="width: 100px;">
+
+  <p>
+    PalettePickr lets you make your own unlimited color palette.
+  </p>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Confetti Surprise</title>
+</head>
+<section style="text-align:center; margin-top:100px;">
+
+  <button onclick="shootConfetti()">Click me for surpise!</button>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function shootConfetti() {
+      confetti({
+        particleCount: 500,
+        spread: 5000,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+
+</section>
+</html>
+
+
+<footer>
+  <p>© 2026 PalettePickr</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+  function showMessage() {
+    alert("Be Creative and make your own color palette!");
+  }
+
+  const picker = document.getElementById("colorPicker");
+  const addBtn = document.getElementById("addColor");
+  const column = document.getElementById("paletteColumn");
+  const previewBox = document.getElementById("previewBox");
+
+  // Live preview only (does NOT change whole site)
+  picker.addEventListener("input", () => {
+    previewBox.style.backgroundColor = picker.value;
+  });
+
+  addBtn.addEventListener("click", () => {
+    const color = picker.value;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "color-wrapper";
+
+    const item = document.createElement("div");
+    item.className = "color-item";
+    item.style.backgroundColor = color;
+
+    const delBtn = document.createElement("button");
+    delBtn.className = "delete-btn";
+    delBtn.textContent = "×";
+
+    delBtn.addEventListener("click", () => {
+      wrapper.remove();
+    });
+
+    wrapper.appendChild(item);
+    wrapper.appendChild(delBtn);
+    column.appendChild(wrapper);
+  });
+</script>
+
+</body>
+</html>
